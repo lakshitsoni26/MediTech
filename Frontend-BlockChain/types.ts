@@ -32,7 +32,6 @@ export interface DoctorRegistrationData extends Omit<User, 'id' | 'role' | 'phar
     password: string;
 }
 
-
 export interface PrescriptionData {
   medicineNames: string[];
   dosages: string[];
@@ -61,4 +60,23 @@ export interface QueuedPrescription {
     uploaderId: string;
     uploaderRole: Role;
     queuedAt: string;
+}
+
+// Added for API typings used in services/apiService.ts
+export interface Prescription {
+  id: string;
+  ownerUserId: string;
+  fileUrl?: string;
+  extractedData?: unknown;
+  canonicalString: string;
+  sha256Hash: string;
+  chainTxHash?: string;
+  status: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface VerificationResult {
+  status: 'VERIFIED' | 'NOT_FOUND' | 'INVALID';
+  details?: string;
 }

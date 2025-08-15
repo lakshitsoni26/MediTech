@@ -17,6 +17,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import PharmacistSignUpPage from './pages/PharmacistSignUpPage';
 import DoctorSignUpPage from './pages/DoctorSignUpPage';
 import AdminPage from './pages/AdminPage';
+import TestConnection from './pages/TestConnection';
 
 interface AuthContextType {
   user: User | null;
@@ -24,6 +25,7 @@ interface AuthContextType {
   registerDoctor: (data: DoctorRegistrationData) => Promise<void>;
   registerPharmacist: (data: PharmacistRegistrationData) => Promise<void>;
   logout: () => void;
+  loading: boolean;
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);
@@ -37,11 +39,17 @@ const AppContent: React.FC = () => {
         return <Spinner text="Initializing auth..."/>
     }
 
+    if (authContext.loading) {
+        return <Spinner text="Loading..." />
+    }
+
     return (
         <div className="min-h-screen bg-slate-900 flex flex-col">
             <Header />
             <main className={`flex-grow flex px-4 pt-28 pb-8 ${isAuthPage ? 'items-center justify-center' : ''}`}>
                 <Routes>
+                    <Route path="/test" element={<TestConnection />} />
+                    
                     {!authContext.user ? (
                         <>
                             <Route path="/" element={<LandingPage />} />
@@ -103,13 +111,24 @@ const App: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const currentUser = authService.getCurrentUser();
-    setUser(currentUser);
-    setLoading(false);
+    const checkAuth = async () => {
+      try {
+        const currentUser = await authService.getCurrentUser();
+        setUser(currentUser);
+      } catch (error) {
+        console.log('No authenticated user found');
+        setUser(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    checkAuth();
   }, []);
 
   const authContextValue = useMemo(() => ({
     user,
+    loading,
     login: async (username: string, password: string) => {
       const loggedInUser = await authService.login(username, password);
       setUser(loggedInUser);
@@ -120,11 +139,11 @@ const App: React.FC = () => {
     registerPharmacist: async (data: PharmacistRegistrationData) => {
         await authService.registerPharmacist(data);
     },
-    logout: () => {
-      authService.logout();
+    logout: async () => {
+      await authService.logout();
       setUser(null);
     }
-  }), [user]);
+  }), [user, loading]);
 
   if (loading) {
     return (

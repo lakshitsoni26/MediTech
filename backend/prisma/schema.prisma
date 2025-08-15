@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  username     String   @unique
+  passwordHash String
+  role         String   // DOCTOR, PHARMACIST, ADMIN
+  status       String   @default("PENDING") // PENDING, ACTIVE, SUSPENDED, DELETED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  doctorProfile DoctorProfile?
+  pharmacy      Pharmacy?
+  prescriptions Prescription[]
+  verificationEvents VerificationEvent[]
+}
+
+model DoctorProfile {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  licenseNumber String?
+  govtId        String?
+  verifiedAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Pharmacy {
+  id             String    @id @default(cuid())
+  userId         String    @unique
+  name           String?
+  registrationId String?
+  verifiedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Prescription {
+  id              String    @id @default(cuid())
+  ownerUserId     String
+  fileUrl         String?
+  extractedData   String?   // SQLite doesn't support JSON natively, so we'll store as string
+  canonicalString String
+  sha256Hash      String    @unique
+  chainTxHash     String?
+  status          String    @default("PENDING") // PENDING, PROCESSING, COMPLETED, FAILED
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  // Relations
+  owner User @relation(fields: [ownerUserId], references: [id])
+  verificationEvents VerificationEvent[]
+}
+
+model VerificationEvent {
+  id              String    @id @default(cuid())
+  prescriptionId  String?
+  userId          String?
+  requestedByIp   String
+  result          String    // VERIFIED, NOT_FOUND, INVALID
+  createdAt       DateTime  @default(now())
+
+  // Relations
+  prescription Prescription? @relation(fields: [prescriptionId], references: [id])
+  user         User?        @relation(fields: [userId], references: [id])
+}
