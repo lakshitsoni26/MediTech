@@ -247,14 +247,14 @@ const DashboardPage: React.FC = () => {
                     {activity.time}
                   </p>
                 </div>
-              </div>
+        </div>
               <div className={`px-3 py-1 rounded-full text-xs font-medium ${
                 activity.status === 'verified' ? 'bg-green-500/20 text-green-400' :
                 activity.status === 'pending' ? 'bg-yellow-500/20 text-yellow-400' :
                 'bg-red-500/20 text-red-400'
               }`}>
                 {activity.status}
-              </div>
+            </div>
             </div>
           ))}
         </div>

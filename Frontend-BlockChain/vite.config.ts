@@ -7,6 +7,14 @@ export default defineConfig({
       '@': path.resolve(__dirname, '.'),
     }
   },
+  css: {
+    postcss: {
+      plugins: [
+        require('tailwindcss'),
+        require('autoprefixer'),
+      ],
+    },
+  },
   define: {
     // Remove process.env definitions as they're not needed in Vite
   }

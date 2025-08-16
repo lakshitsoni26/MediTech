@@ -33,9 +33,9 @@ const LandingPage: React.FC = () => {
                 Learn More
               </Link>
             </div>
-          </div>
+            </div>
         </div>
-      </div>
+    </div>
 
       {/* Features Section */}
       <div className="py-20 bg-black/20">
@@ -46,8 +46,8 @@ const LandingPage: React.FC = () => {
             </h2>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
               Our platform combines cutting-edge technology with healthcare expertise to ensure prescription security and authenticity.
-            </p>
-          </div>
+                    </p>
+                </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <FeatureCard
@@ -80,9 +80,9 @@ const LandingPage: React.FC = () => {
               title="Smart Contracts"
               description="Automated verification and compliance enforcement through blockchain smart contracts."
             />
-          </div>
-        </div>
-      </div>
+                                </div>
+                        </div>
+                    </div>
 
       {/* CTA Section */}
       <div className="py-20">
@@ -99,9 +99,9 @@ const LandingPage: React.FC = () => {
           >
             Start Free Trial
           </Link>
-        </div>
-      </div>
-    </div>
+                    </div>
+                </div>
+            </div>
   );
 };
 
@@ -112,15 +112,15 @@ interface FeatureCardProps {
 }
 
 const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description }) => {
-  return (
+    return (
     <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
       <div className="text-blue-400 mb-4 flex justify-center">
         {icon}
-      </div>
+                </div>
       <h3 className="text-xl font-semibold text-white mb-3">{title}</h3>
       <p className="text-gray-300">{description}</p>
-    </div>
-  );
+        </div>
+    );
 };
 
 export default LandingPage;
