@@ -1,21 +1,14 @@
-import path from 'path';
-import { defineConfig } from 'vite';
+// vite.config.ts
+import path from 'path'
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),
-    }
-  },
-  css: {
-    postcss: {
-      plugins: [
-        require('tailwindcss'),
-        require('autoprefixer'),
-      ],
     },
   },
-  define: {
-    // Remove process.env definitions as they're not needed in Vite
-  }
-});
+  plugins: [react(), tailwindcss()],
+})

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Lock, Users, FileText, Brain, Blockchain } from 'lucide-react';
+import { Shield, Lock, Users, FileText, Brain, Blocks } from 'lucide-react';
 
 const LandingPage: React.FC = () => {
   return (
@@ -76,7 +76,7 @@ const LandingPage: React.FC = () => {
               description="Generate and manage digital prescriptions with built-in validation and compliance checks."
             />
             <FeatureCard
-              icon={<Blockchain className="w-12 h-12" />}
+              icon={<Blocks className="w-12 h-12" />}
               title="Smart Contracts"
               description="Automated verification and compliance enforcement through blockchain smart contracts."
             />
